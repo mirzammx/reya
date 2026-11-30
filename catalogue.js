@@ -52,7 +52,7 @@ window.REYA = {
       { title: "The Colours of Rajasthan", note: "Bandhej, leheriya and gota, in the shades of the city that taught us.", looks: ["rani-bandhej-anarkali", "blush-gota-sharara", "peach-tissue-anarkali", "mustard-leheriya-set"] },
       { title: "Everyday Heirlooms", note: "Lighter pieces, made to be worn often and kept for years.", looks: ["mint-chikankari-set", "powder-mirror-coord", "emerald-gota-dupatta"] },
     ],
-    interlude: { image: "images/craft-gota.webp", after: 2, kicker: "The hand behind it", quote: "Every border is stitched by hand, so no two pieces are ever quite the same.", text: "Each look is worked by artisans in Jaipur on a wooden adda frame, one motif at a time: gota patti, mukaish, zardozi, bandhej and leheriya." },
+    interlude: { image: "images/craft-gota.webp", alt: "An artisan's hands, wearing a thimble, stitching gold gota and sequins onto blush net", after: 2, kicker: "The hand behind it", quote: "Every border is stitched by hand, so no two pieces are ever quite the same.", text: "Each look is worked by artisans in Jaipur on a wooden adda frame, one motif at a time: gota patti, mukaish, zardozi, bandhej and leheriya." },
   },
 
   /* status: "in-stock" | "made-to-order" | "sold-out"

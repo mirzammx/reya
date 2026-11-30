@@ -1,0 +1,124 @@
+---
+version: alpha
+name: Reya-lookbook
+description: A printed-lookbook feel on the web. Warm paper ground, one large photograph per spread, italic Cormorant numerals in antique gold, and widely tracked Jost capitals. The photographs carry the page; the interface stays quiet, square-edged and thin-lined.
+
+colors:
+  paper: "#FAF8F4"
+  stone: "#F0EBE3"
+  ink: "#1C1915"
+  muted: "#6F675D"
+  line: "#E4DDD2"
+  gold: "#9A7A3E"
+  white: "#FFFFFF"
+  logo-red: "#7C1416"
+
+typography:
+  display:
+    fontFamily: "Cormorant Garamond, Garamond, Times New Roman, serif"
+    fontStyle: italic
+    fontWeight: 300
+    fontSize: clamp(52px, 9vw, 128px)
+    lineHeight: 0.95
+  numeral:
+    fontFamily: "Cormorant Garamond, serif"
+    fontStyle: italic
+    fontWeight: 300
+    fontSize: 44px to 104px
+    color: "{colors.gold}"
+  quote:
+    fontFamily: "Cormorant Garamond, serif"
+    fontStyle: italic
+    fontWeight: 300
+    fontSize: clamp(26px, 3.4vw, 44px)
+    lineHeight: 1.2
+  heading-caps:
+    fontFamily: "Jost, Futura, Century Gothic, sans-serif"
+    fontWeight: 400
+    fontSize: 17px to 24px
+    letterSpacing: 0.2em to 0.32em
+    textTransform: uppercase
+  label-caps:
+    fontFamily: "Jost, sans-serif"
+    fontSize: 10px to 12px
+    letterSpacing: 0.22em to 0.3em
+    textTransform: uppercase
+  body:
+    fontFamily: "Jost, sans-serif"
+    fontWeight: 400
+    fontSize: 15px
+    lineHeight: 1.65
+
+rounded:
+  none: 0px
+
+spacing:
+  gutter: max(18px, safe-area inset)
+  max-width: 1240px
+  section: 72px to 140px
+---
+
+## Overview
+
+Reya's site is the Festive 2026 lookbook, **The Haveli Edit**, for a Jaipur-craft couture boutique in Jayanagar, Bangalore. It reads like a printed lookbook: a full-height cover photograph, an introduction with a table of chapters, then chapters of looks laid out as alternating **spreads** (one large photograph beside its story) and **pairs** (two looks side by side, the second set lower, like a magazine page). One full-bleed **interlude** about the craft breaks the chapters, and the book closes with **Book a private viewing**.
+
+**Key characteristics:**
+- Photography first. Every look is a 4:5 portrait on a stone ground. Nothing sits on top of a photograph except the small "Made to measure" tag.
+- Two typefaces with strict jobs. Cormorant Garamond italic for anything expressive (titles, numerals, quotes); Jost capitals with wide tracking for anything functional (headings, labels, buttons).
+- Antique gold is the only accent. It marks numerals, kickers, the reading-progress hairline, focus rings and hovers.
+- Square corners and 1px hairlines throughout. No shadows, gradients or rounded cards (the one gradient is the dark scrim at the foot of the cover, there for legible white type).
+- Light only, on purpose, like paper. There is no dark mode.
+
+## Colors
+
+- **Paper** (`{colors.paper}` #FAF8F4): the page ground, header, drawer and viewer.
+- **Stone** (`{colors.stone}` #F0EBE3): the ground behind photographs, the interlude and the footer.
+- **Ink** (`{colors.ink}` #1C1915): text and solid buttons.
+- **Muted** (`{colors.muted}` #6F675D): descriptions, notes, chapter notes.
+- **Line** (`{colors.line}` #E4DDD2): every hairline and divider.
+- **Gold** (`{colors.gold}` #9A7A3E): numerals, kickers, hover and focus. Never a background fill.
+- **Logo red** (`{colors.logo-red}` #7C1416): lives only inside `images/logo.svg`. Do not use it in the interface.
+
+## Typography
+
+- The cover title, chapter numerals (I, II, III), look numbers (01, 02) and quotes are Cormorant italic at weight 300.
+- Look names, chapter titles and buttons are Jost capitals tracked 0.2em to 0.32em. A tracked heading that is centred gets a matching negative right margin so it looks centred.
+- Body copy is Jost 15px / 1.65, kept to about 44 to 48 characters a line.
+- Headings and quotes use `text-wrap: balance` so no word is left alone on a line.
+
+## Layout
+
+- The content edge is a single gutter, `max(18px, safe-area inset)`, with content held to 1240px.
+- Spreads are 7:5 columns and swap sides each time; pairs are 1:1. Both stack to one column below about 820px.
+- Sections breathe: 72px to 140px between spreads, and around 120px above the introduction.
+- The header is sticky (about 84px, 74px on phones). Anything an anchor link can land on gets `scroll-margin-top` so it lands below the header.
+
+## Components
+
+- **Header:** Index button (left), logo (centre), Contact and Instagram (right). Paper at 92% with a blur, and a hairline underneath.
+- **Look:** gold italic number with a small "Look" label, the name in tracked capitals, a description, a Colour / Fabric / Craft note list, then "Enquire about this look →".
+- **Enquire link (`.enq`):** small tracked capitals with a 1px underline. On hover the gap grows and it turns gold. Enquiries open WhatsApp when `store.whatsapp` is set in `catalogue.js`, otherwise Instagram DMs.
+- **Buttons (`.btn`):** square, 1px border, tracked capitals. `solid` (ink) is the main action and `line` is the second one. On hover each takes the other's fill.
+- **Index drawer:** slides in from the left and lists every look by chapter.
+- **Viewer:** a full-screen paper overlay with a count, the chapter name, prev/next (arrows, keys and swipe) and the enquire link.
+
+## Do's and Don'ts
+
+### Do
+- Add or change looks in `catalogue.js` only. The page builds itself from it.
+- Shoot or crop photographs at 4:5 portrait, about 900 × 1125px, as WebP.
+- Keep gold for small accents and Cormorant italic for expressive moments.
+- Give every small control a 44px tap area, as the header icons have.
+
+### Don't
+- Add rounded corners, drop shadows, gradients or a second accent colour.
+- Put captions or text over the look photographs.
+- Add a dark theme. The paper look is the brand.
+- Use the logo red anywhere in the interface.
+
+## Responsive Behavior
+
+- Below 880px the introduction stacks; below 860px the interlude and the viewing section stack; below 820px spreads and pairs become one column.
+- Below 760px the header labels hide (icons only) and the logo shrinks to 48px.
+- Below 600px the viewer's arrows shrink onto paper discs over the photograph, and swiping still works.
+- Under `prefers-reduced-motion` the cover zoom, scroll reveals and hover zooms are switched off.

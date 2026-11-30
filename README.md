@@ -13,3 +13,13 @@ Everything is set in `catalogue.js`:
 Photos go in `images/`. Portrait photos at 4:5 (about 900 × 1125 px) suit the layout best.
 
 To publish a change, commit and push to `main`. GitHub Pages updates the site within a minute or two.
+
+## Design notes and agent skills
+
+`DESIGN.md` describes the lookbook's look (colours, type, layout, components, do's and don'ts) so changes stay consistent.
+
+Claude Code skills for this repo live in `.claude/skills/`:
+
+- `design-taste-frontend` (Taste Skill, from Leonxlnx/taste-skill): design rules and checks for building or polishing pages.
+- `web-design-guidelines` (from vercel-labs/agent-skills): reviews a page against Vercel's Web Interface Guidelines.
+- `playwright-cli` (from microsoft/playwright-cli): drives a browser to check pages. Needs `npm install -g @playwright/cli`.
