@@ -67,7 +67,8 @@ Reya's site is the Festive 2026 lookbook, **The Haveli Edit**, for a Jaipur-craf
 - Two typefaces with strict jobs. Cormorant Garamond italic for anything expressive (titles, numerals, quotes); Jost capitals with wide tracking for anything functional (headings, labels, buttons).
 - Antique gold is the only accent. It marks numerals, kickers, the reading-progress hairline, focus rings and hovers.
 - Square corners and 1px hairlines throughout. No shadows, gradients or rounded cards (the one gradient is the dark scrim at the foot of the cover, there for legible white type).
-- Light only, on purpose, like paper. There is no dark mode.
+- Light, like paper, with one exception: the craft interlude is a single ink band for contrast. There is no dark mode.
+- Motion with a few big moments (see Motion below), always ending in a still, finished page.
 
 ## Colors
 
@@ -77,6 +78,8 @@ Reya's site is the Festive 2026 lookbook, **The Haveli Edit**, for a Jaipur-craf
 - **Muted** (`{colors.muted}` #6F675D): descriptions, notes, chapter notes.
 - **Line** (`{colors.line}` #E4DDD2): every hairline and divider.
 - **Gold** (`{colors.gold}` #9A7A3E): numerals, kickers, hover and focus. Never a background fill.
+- **Gold dark** (#7A5F2E): the sweep fill on the solid button (paper text stays readable on it).
+- **Gold light** (#C9AB72): the kicker on the ink interlude band.
 - **Logo red** (`{colors.logo-red}` #7C1416): lives only inside `images/logo.svg`. Do not use it in the interface.
 
 ## Typography
@@ -99,8 +102,25 @@ Reya's site is the Festive 2026 lookbook, **The Haveli Edit**, for a Jaipur-craf
 - **Look:** gold italic number with a small "Look" label, the name in tracked capitals, a description, a Colour / Fabric / Craft note list, then "Enquire about this look →".
 - **Enquire link (`.enq`):** small tracked capitals with a 1px underline. On hover the gap grows and it turns gold. Enquiries open WhatsApp when `store.whatsapp` is set in `catalogue.js`, otherwise Instagram DMs.
 - **Buttons (`.btn`):** square, 1px border, tracked capitals. `solid` (ink) is the main action and `line` is the second one. On hover each takes the other's fill.
+- **Craft ribbon:** under the introduction, the book's crafts set huge in Cormorant italic (alternate words in outline), with a small tracked line beneath. Set in `lookbook.crafts` and `lookbook.ribbon` in `catalogue.js`.
 - **Index drawer:** slides in from the left and lists every look by chapter.
 - **Viewer:** a full-screen paper overlay with a count, the chapter name, prev/next (arrows, keys and swipe) and the enquire link.
+
+## Motion
+
+All motion lives in the "motion layer" at the end of the stylesheet and only runs when the visitor has not asked for reduced motion. Easing is `cubic-bezier(.16,1,.3,1)`: fast out, long soft settle.
+
+- **Opening (first visit only):** a paper curtain with the logo and a gold rule, lifted upward; the cover photograph settles from 1.32× while the title rises letter by letter through a mask, then the subtitles and "Begin".
+- **Cover on scroll:** the photograph sinks slower than the page and the title lifts and fades.
+- **Statement:** the introduction's quote lights up word by word as it moves up the screen.
+- **Craft ribbon:** the two rows slide in opposite directions with the scroll (never on a timer).
+- **Looks:** each photograph uncovers from its foot while easing out from 1.3×; the look number rises through a slot and the words follow line by line.
+- **Chapter openings:** the hairline draws out, the numeral comes into focus from a blur, the title's tracking closes up.
+- **Interlude:** the craft photograph eases out from close up as the band passes.
+- **Pointer (mouse only):** a paper "View" disc follows the pointer over photographs. Buttons sweep a fill across on hover and press in on click.
+- **Viewer:** each look slides in from the side you moved toward.
+
+Rules: animate transform, opacity and clip-path only; every moment ends in the finished layout; nothing loops on a timer except the small "Begin" cue.
 
 ## Do's and Don'ts
 
@@ -113,7 +133,8 @@ Reya's site is the Festive 2026 lookbook, **The Haveli Edit**, for a Jaipur-craf
 ### Don't
 - Add rounded corners, drop shadows, gradients or a second accent colour.
 - Put captions or text over the look photographs.
-- Add a dark theme. The paper look is the brand.
+- Add a dark theme or more dark bands. The paper look is the brand; the interlude is the one ink band.
+- Add motion that loops on a timer, or a fade on every element. Keep motion to the moments listed above.
 - Use the logo red anywhere in the interface.
 
 ## Responsive Behavior
@@ -121,4 +142,4 @@ Reya's site is the Festive 2026 lookbook, **The Haveli Edit**, for a Jaipur-craf
 - Below 880px the introduction stacks; below 860px the interlude and the viewing section stack; below 820px spreads and pairs become one column.
 - Below 760px the header labels hide (icons only) and the logo shrinks to 48px.
 - Below 600px the viewer's arrows shrink onto paper discs over the photograph, and swiping still works.
-- Under `prefers-reduced-motion` the cover zoom, scroll reveals and hover zooms are switched off.
+- Under `prefers-reduced-motion` the opening curtain, cover zoom, scroll moments, reveals and pointer disc are all off, and everything shows in place.
