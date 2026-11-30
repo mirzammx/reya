@@ -1,7 +1,7 @@
 ---
 version: alpha
 name: Reya-lookbook
-description: A printed-lookbook feel on the web. Warm paper ground, one large photograph per spread, italic Cormorant numerals in antique gold, and widely tracked Jost capitals. The photographs carry the page; the interface stays quiet, square-edged and thin-lined.
+description: A fashion-magazine lookbook on the web. Warm paper and blush pages, one large photograph per spread, giant Reya-red letters scattered round each chapter's opening photo, chapter titles set sideways, bold Jost look names, and italic Cormorant for quotes and numerals. Square-edged and thin-lined.
 
 colors:
   paper: "#FAF8F4"
@@ -11,7 +11,8 @@ colors:
   line: "#E4DDD2"
   gold: "#9A7A3E"
   white: "#FFFFFF"
-  logo-red: "#7C1416"
+  red: "#7C1416"
+  blush: "#F4E1DA"
 
 typography:
   display:
@@ -65,7 +66,8 @@ Reya's site is the Festive 2026 lookbook, **The Haveli Edit**, for a Jaipur-craf
 **Key characteristics:**
 - Photography first. Every look is a 4:5 portrait on a stone ground. Nothing sits on top of a photograph except the small "Made to measure" tag.
 - Two typefaces with strict jobs. Cormorant Garamond italic for anything expressive (titles, numerals, quotes); Jost capitals with wide tracking for anything functional (headings, labels, buttons).
-- Antique gold is the only accent. It marks numerals, kickers, the reading-progress hairline, focus rings and hovers.
+- Two accents with different jobs. Reya red (the logo's red) is for the big statements: the giant chapter letters, chapter numerals, the opening quote, the craft ribbon. Antique gold stays small: look numbers, kickers, the reading-progress hairline, focus rings and hovers.
+- Blush pages. A pink panel sits behind each spread's photograph and bleeds off the screen edge, the way a printed lookbook alternates tinted and white pages.
 - Square corners and 1px hairlines throughout. No shadows, gradients or rounded cards (the one gradient is the dark scrim at the foot of the cover, there for legible white type).
 - Light, like paper, with one exception: the craft interlude is a single ink band for contrast. There is no dark mode.
 - Motion with a few big moments (see Motion below), always ending in a still, finished page.
@@ -80,12 +82,15 @@ Reya's site is the Festive 2026 lookbook, **The Haveli Edit**, for a Jaipur-craf
 - **Gold** (`{colors.gold}` #9A7A3E): numerals, kickers, hover and focus. Never a background fill.
 - **Gold dark** (#7A5F2E): the sweep fill on the solid button (paper text stays readable on it).
 - **Gold light** (#C9AB72): the kicker on the ink interlude band.
-- **Logo red** (`{colors.logo-red}` #7C1416): lives only inside `images/logo.svg`. Do not use it in the interface.
+- **Reya red** (`{colors.red}` #7C1416): the logo's red. Giant chapter letters, chapter numerals, the opening quote, the ribbon's outline words and stars.
+- **Blush** (`{colors.blush}` #F4E1DA): the tinted pages behind spreads and pairs, and the opening quote's page.
 
 ## Typography
 
 - The cover title, chapter numerals (I, II, III), look numbers (01, 02) and quotes are Cormorant italic at weight 300.
-- Look names, chapter titles and buttons are Jost capitals tracked 0.2em to 0.32em. A tracked heading that is centred gets a matching negative right margin so it looks centred.
+- Look names are bold Jost (600), title case, tight tracking, 26 to 38px.
+- Chapter titles, labels and buttons are Jost capitals tracked 0.2em to 0.32em. A tracked heading that is centred gets a matching negative right margin so it looks centred.
+- Giant chapter letters are Jost 600 at 64 to 132px in Reya red.
 - Body copy is Jost 15px / 1.65, kept to about 44 to 48 characters a line.
 - Headings and quotes use `text-wrap: balance` so no word is left alone on a line.
 
@@ -99,7 +104,9 @@ Reya's site is the Festive 2026 lookbook, **The Haveli Edit**, for a Jaipur-craf
 ## Components
 
 - **Header:** Index button (left), logo (centre), Contact and Instagram (right). Paper at 92% with a blur, and a hairline underneath.
-- **Look:** gold italic number with a small "Look" label, the name in tracked capitals, a description, a Colour / Fabric / Craft note list, then "Enquire about this look →".
+- **Look:** gold italic number with a small "Look" label, the name in bold Jost, a description, a Colour / Fabric / Craft note list (colour with its swatch dots from `swatches` in `catalogue.js`), then "Enquire about this look →".
+- **Chapter opening spread:** the chapter's `mark` word (SHAADI, SAREE, RANG, ROZ; up to 7 letters) in giant red letters scattered round the photo, some over its edge, and the chapter title set sideways beside it on the blush page (hidden on phones).
+- **Pair:** the second look is a print matted in white, laid on a blush page.
 - **Enquire link (`.enq`):** small tracked capitals with a 1px underline. On hover the gap grows and it turns gold. Enquiries open WhatsApp when `store.whatsapp` is set in `catalogue.js`, otherwise Instagram DMs.
 - **Buttons (`.btn`):** square, 1px border, tracked capitals. `solid` (ink) is the main action and `line` is the second one. On hover each takes the other's fill.
 - **Craft ribbon:** under the introduction, the book's crafts set huge in Cormorant italic (alternate words in outline), with a small tracked line beneath. Set in `lookbook.crafts` and `lookbook.ribbon` in `catalogue.js`.
@@ -115,6 +122,7 @@ All motion lives in the "motion layer" at the end of the stylesheet and only run
 - **Statement:** the introduction's quote lights up word by word as it moves up the screen.
 - **Craft ribbon:** the two rows slide in opposite directions with the scroll (never on a timer).
 - **Looks:** each photograph uncovers from its foot while easing out from 1.3×; the look number rises through a slot and the words follow line by line.
+- **Magazine layer:** the blush page slides in from the screen edge; the chapter's letters drop in one after another with a small overshoot; the sideways title rises in.
 - **Chapter openings:** the hairline draws out, the numeral comes into focus from a blur, the title's tracking closes up.
 - **Interlude:** the craft photograph eases out from close up as the band passes.
 - **Pointer (mouse only):** a paper "View" disc follows the pointer over photographs. Buttons sweep a fill across on hover and press in on click.
@@ -127,7 +135,7 @@ Rules: animate transform, opacity and clip-path only; every moment ends in the f
 ### Do
 - Add or change looks in `catalogue.js` only. The page builds itself from it.
 - Shoot or crop photographs at 4:5 portrait, about 900 × 1125px, as WebP.
-- Keep gold for small accents and Cormorant italic for expressive moments.
+- Keep red for big statements, gold for small accents, and Cormorant italic for quotes and numerals.
 - Give every small control a 44px tap area, as the header icons have.
 
 ### Don't
@@ -135,7 +143,8 @@ Rules: animate transform, opacity and clip-path only; every moment ends in the f
 - Put captions or text over the look photographs.
 - Add a dark theme or more dark bands. The paper look is the brand; the interlude is the one ink band.
 - Add motion that loops on a timer, or a fade on every element. Keep motion to the moments listed above.
-- Use the logo red anywhere in the interface.
+- Use red for small text, links or buttons. It is for the big statements only.
+- Put giant letters anywhere but a chapter's opening spread, or more than one word per chapter.
 
 ## Responsive Behavior
 
