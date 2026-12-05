@@ -14,10 +14,6 @@ Photos go in `images/`. Portrait photos at 4:5 (about 900 × 1125 px) suit the l
 
 To publish a change, commit and push to `main`. GitHub Pages updates the site within a minute or two.
 
-## The store site (`store/`)
-
-The red Reya site lives in `store/` and is served at `/store/`: the "Opening Doors" intro film, the collection, crafts, films from the studio and the Jayanagar store. It has its own `store/catalogue.js` (products, hero slides, films, contact details) and its own `store/images/`.
-
 ## Design notes and agent skills
 
 `DESIGN.md` describes the lookbook's look (colours, type, layout, components, do's and don'ts) so changes stay consistent.
